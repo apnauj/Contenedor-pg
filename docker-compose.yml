@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:latest
+    container_name: postgres_lab
+    restart: always
+    environment:
+      - POSTGRES_USER=usuario_admin
+      - POSTGRES_PASSWORD=mi_contraseña
+      - POSTGRES_DB=laboratorio_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+
+volumes:
+  pgdata:
